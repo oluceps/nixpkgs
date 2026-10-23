@@ -27,6 +27,14 @@ rustPlatform.buildRustPackage {
   };
 
   meta = {
+    knownVulnerabilities = [
+      # rustls-webpki 0.102.8 accepts certificate chains through the eight
+      # compromised eMudhra intermediates, and webpki-roots 0.26.6 still trusts the
+      # revoked emSign roots. The 0.102 branch is end of life and has no patched
+      # release; the fix is an upstream move to rustls 0.23 / rustls-webpki 0.103.16.
+      # https://rustsec.org/advisories/RUSTSEC-2026-0382.html
+      "CVE-2026-111943: accepts chains through the compromised eMudhra intermediates (RUSTSEC-2026-0382)"
+    ];
     homepage = "https://github.com/lazytiger/trojan-rs";
     description = "Trojan server and proxy programs written in Rust";
     license = lib.licenses.mit;

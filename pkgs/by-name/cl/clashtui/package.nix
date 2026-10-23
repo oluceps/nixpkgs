@@ -35,6 +35,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
+    knownVulnerabilities = [
+      # minreq pulls in rustls 0.21 and rustls-webpki 0.101.7, which accepts
+      # certificate chains through the eight compromised eMudhra intermediates.
+      # The 0.101 branch is end of life and has no patched release, and the
+      # compiled-in webpki-roots 0.25.4 store still trusts the revoked emSign
+      # roots. The fix is an upstream move to rustls 0.23 / rustls-webpki 0.103.16.
+      # https://rustsec.org/advisories/RUSTSEC-2026-0382.html
+      "CVE-2026-111943: accepts chains through the compromised eMudhra intermediates (RUSTSEC-2026-0382)"
+    ];
     description = "Mihomo (Clash.Meta) TUI Client";
     homepage = "https://github.com/JohanChane/clashtui";
     changelog = "https://github.com/JohanChane/clashtui/releases/tag/v${finalAttrs.version}";

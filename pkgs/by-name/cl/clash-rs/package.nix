@@ -87,6 +87,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   meta = {
+    knownVulnerabilities = [
+      # The binary carries a compiled-in webpki-roots store that still trusts the
+      # revoked emSign roots, and rustls-webpki 0.103.15 accepts certificate chains
+      # through the eight compromised eMudhra intermediates.
+      # https://rustsec.org/advisories/RUSTSEC-2026-0382.html
+      # TODO: drop this once rustls-webpki >= 0.103.16 and webpki-roots >= 1.0.10
+      # are pinned in Cargo.lock.
+      "CVE-2026-111943: accepts chains through the compromised eMudhra intermediates (RUSTSEC-2026-0382)"
+    ];
     description = "Custom protocol, rule based network proxy software";
     homepage = "https://github.com/Watfaq-legacy/clash-rs";
     mainProgram = "clash";
